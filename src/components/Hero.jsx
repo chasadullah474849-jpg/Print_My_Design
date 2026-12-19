@@ -83,10 +83,20 @@ const Hero = () => {
   return (
     <>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+
+        * {
+          box-sizing: border-box;
+        }
+
+        /* =========================================================
+           BASE / DESKTOP (> 1280px)
+           ========================================================= */
         .hero-wrapper {
           width: 100%;
           min-height: 100vh;
           position: relative;
+          background-color: #fff6ef;
           background-image: url("${heroBg}");
           background-size: cover;
           background-position: right center;
@@ -95,9 +105,10 @@ const Hero = () => {
           flex-direction: column;
           padding: 20px 24px 60px;
           overflow: hidden;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
-        /* Floating Glass Pill Navbar (Same as original) */
+        /* Floating Glass Pill Navbar */
         .navbar-outer {
           max-width: 1260px;
           width: 100%;
@@ -107,10 +118,10 @@ const Hero = () => {
         }
         .navbar {
           width: 100%;
-          background: rgba(255, 250, 246, 0.45);
+          background: rgba(255, 250, 246, 0.62);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
-          border: 1px solid rgba(255, 255, 255, 0.78);
+          border: 1px solid rgba(255, 255, 255, 0.85);
           border-radius: 999px;
           padding: 10px 12px 10px 28px;
           display: flex;
@@ -120,16 +131,15 @@ const Hero = () => {
           position: relative;
         }
         .nav-logo {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
           font-size: 20px;
-          font-weight: 900;
+          font-weight: 800;
           letter-spacing: -0.4px;
           color: #0b1320;
           text-decoration: none;
           white-space: nowrap;
         }
-        .nav-logo span {
-          color: #f97316;
-        }
+        .nav-logo span { color: #f97316; }
         .nav-links {
           display: flex;
           align-items: center;
@@ -146,19 +156,16 @@ const Hero = () => {
           transition: color 0.2s ease;
           white-space: nowrap;
         }
-        .nav-links a:hover {
-          color: #f97316;
-        }
+        .nav-links a:hover { color: #f97316; }
         .nav-actions {
           display: flex;
           align-items: center;
-          gap: 16px;
+          gap: 14px;
           position: relative;
         }
         .nav-icon-btn {
           background: none;
           border: none;
-          font-size: 18px;
           cursor: pointer;
           color: #0b1320;
           position: relative;
@@ -190,7 +197,6 @@ const Hero = () => {
           align-items: center;
           justify-content: center;
           border: 1.5px solid #ffffff;
-          line-height: 1;
         }
         .nav-cta-btn {
           background: #f97316;
@@ -216,9 +222,10 @@ const Hero = () => {
           font-size: 24px;
           cursor: pointer;
           color: #111827;
+          padding: 4px;
         }
 
-        /* Search Dropdown */
+        /* Dropdowns */
         .nav-dropdown {
           position: absolute;
           top: calc(100% + 14px);
@@ -230,17 +237,6 @@ const Hero = () => {
           box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
           padding: 16px;
           z-index: 200;
-          animation: dropFade 0.2s ease-out;
-        }
-        @keyframes dropFade {
-          from {
-            opacity: 0;
-            transform: translateY(-8px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
         }
         .search-input-wrap {
           display: flex;
@@ -258,26 +254,8 @@ const Hero = () => {
           outline: none;
           width: 100%;
           font-size: 14px;
-          color: #111827;
         }
-        .search-clear-btn {
-          background: none;
-          border: none;
-          color: #9ca3af;
-          font-size: 14px;
-          cursor: pointer;
-          padding: 0 2px;
-        }
-        .search-clear-btn:hover {
-          color: #111827;
-        }
-        .search-results {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-          max-height: 220px;
-          overflow-y: auto;
-        }
+        .search-results { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
         .search-result-item {
           display: flex;
           align-items: center;
@@ -286,28 +264,12 @@ const Hero = () => {
           border-radius: 10px;
           text-decoration: none;
           color: #111827;
-          transition: background 0.2s ease;
         }
-        .search-result-item:hover {
-          background: #fff3ea;
-        }
-        .search-result-name {
-          font-size: 14px;
-          font-weight: 600;
-          color: #0b1320;
-        }
-        .search-result-cat {
-          font-size: 12px;
-          color: #6b7280;
-        }
-        .search-empty {
-          text-align: center;
-          font-size: 13.5px;
-          color: #6b7280;
-          padding: 16px 8px;
-        }
+        .search-result-item:hover { background: #fff3ea; }
+        .search-result-name { font-size: 14px; font-weight: 600; }
+        .search-result-cat { font-size: 12px; color: #6b7280; }
+        .search-empty { text-align: center; font-size: 13.5px; color: #6b7280; padding: 16px 8px; }
 
-        /* Cart Dropdown */
         .cart-header {
           display: flex;
           align-items: center;
@@ -316,25 +278,9 @@ const Hero = () => {
           border-bottom: 1px solid #f3f4f6;
           margin-bottom: 12px;
         }
-        .cart-title {
-          font-size: 15px;
-          font-weight: 800;
-          color: #0b1320;
-        }
-        .cart-close-btn {
-          background: none;
-          border: none;
-          font-size: 16px;
-          color: #6b7280;
-          cursor: pointer;
-        }
-        .cart-list {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          max-height: 220px;
-          overflow-y: auto;
-        }
+        .cart-title { font-size: 15px; font-weight: 800; color: #0b1320; }
+        .cart-close-btn { background: none; border: none; font-size: 16px; color: #6b7280; cursor: pointer; }
+        .cart-list { display: flex; flex-direction: column; gap: 12px; max-height: 220px; overflow-y: auto; }
         .cart-item {
           background: #fff9f5;
           border: 1px solid #ffedd5;
@@ -344,98 +290,25 @@ const Hero = () => {
           justify-content: space-between;
           gap: 10px;
         }
-        .cart-item-name {
-          font-size: 14px;
-          font-weight: 700;
-          color: #0b1320;
-          margin-bottom: 2px;
-        }
-        .cart-item-details {
-          font-size: 12px;
-          color: #6b7280;
-          margin-bottom: 8px;
-        }
-        .cart-qty-row {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-        }
+        .cart-item-name { font-size: 14px; font-weight: 700; color: #0b1320; }
+        .cart-item-details { font-size: 12px; color: #6b7280; margin-bottom: 8px; }
+        .cart-qty-row { display: flex; align-items: center; gap: 8px; }
         .qty-btn {
-          width: 24px;
-          height: 24px;
-          border-radius: 6px;
-          border: 1px solid #fed7aa;
-          background: #ffffff;
-          color: #0b1320;
-          font-weight: 700;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          width: 24px; height: 24px; border-radius: 6px; border: 1px solid #fed7aa;
+          background: #fff; font-weight: 700; cursor: pointer;
         }
-        .qty-btn:hover {
-          background: #f97316;
-          color: #ffffff;
-          border-color: #f97316;
-        }
-        .cart-item-right {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-end;
-          justify-content: space-between;
-        }
-        .cart-item-price {
-          font-size: 14px;
-          font-weight: 800;
-          color: #f97316;
-        }
-        .cart-remove-btn {
-          background: none;
-          border: none;
-          font-size: 12px;
-          color: #9ca3af;
-          cursor: pointer;
-          text-decoration: underline;
-        }
-        .cart-remove-btn:hover {
-          color: #ef4444;
-        }
-        .cart-footer {
-          margin-top: 14px;
-          padding-top: 12px;
-          border-top: 1px solid #f3f4f6;
-        }
-        .cart-total-row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          font-size: 15px;
-          font-weight: 800;
-          color: #0b1320;
-          margin-bottom: 12px;
-        }
+        .cart-item-right { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
+        .cart-item-price { font-size: 14px; font-weight: 800; color: #f97316; }
+        .cart-remove-btn { background: none; border: none; font-size: 12px; color: #9ca3af; cursor: pointer; text-decoration: underline; }
+        .cart-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f3f4f6; }
+        .cart-total-row { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 12px; }
         .cart-checkout-btn {
-          width: 100%;
-          background: #f97316;
-          color: #ffffff;
-          border: none;
-          padding: 11px 16px;
-          border-radius: 999px;
-          font-size: 14px;
-          font-weight: 700;
-          cursor: pointer;
+          width: 100%; background: #f97316; color: #fff; border: none;
+          padding: 11px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer;
         }
-        .cart-checkout-btn:hover {
-          background: #ea580c;
-        }
-        .cart-empty {
-          text-align: center;
-          padding: 20px 10px;
-          font-size: 13.5px;
-          color: #6b7280;
-        }
+        .cart-empty { text-align: center; padding: 20px 10px; font-size: 13.5px; color: #6b7280; }
 
-        /* Hero Content Area */
+        /* Hero Section */
         .hero-section {
           flex: 1;
           display: flex;
@@ -446,175 +319,248 @@ const Hero = () => {
           padding-top: 40px;
         }
         .hero-content {
-          max-width: 540px;
+          max-width: 580px;
           z-index: 2;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
         }
         .hero-badge {
           display: inline-block;
-          background: #ffffff;
-          color: #111827;
-          font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 0.8px;
+          background: rgba(255, 255, 255, 0.92);
+          color: #1e293b;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.12em;
           text-transform: uppercase;
-          padding: 8px 18px;
+          padding: 7px 16px;
           border-radius: 999px;
-          margin-bottom: 24px;
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+          border: 1px solid rgba(249, 115, 22, 0.22);
+          margin-bottom: 20px;
+          box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
         }
         .hero-title {
-          font-size: 56px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 50px;
           font-weight: 800;
-          line-height: 1.1;
-          color: #111827;
-          margin-bottom: 22px;
-          letter-spacing: -1px;
+          line-height: 1.16;
+          color: #0f172a;
+          margin: 0 0 18px 0;
+          letter-spacing: -0.025em;
         }
-        .hero-title span {
-          color: #f97316;
-        }
+        .hero-title span { color: #f97316; }
         .hero-desc {
-          font-size: 16px;
-          line-height: 1.6;
-          color: #4b5563;
-          max-width: 430px;
-          margin-bottom: 34px;
+          font-size: 16.5px;
+          font-weight: 400;
+          line-height: 1.65;
+          color: #334155;
+          max-width: 460px;
+          margin: 0 0 30px 0;
         }
-        .hero-buttons {
-          display: flex;
-          gap: 16px;
-          flex-wrap: wrap;
-        }
+        .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
         .hero-btn-primary {
-          background: #f97316;
-          color: #ffffff;
-          border: none;
-          padding: 15px 30px;
-          border-radius: 999px;
-          font-size: 15px;
-          font-weight: 600;
-          cursor: pointer;
+          background: #f97316; color: #ffffff; border: none; padding: 14px 30px;
+          border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer;
+          box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
+          transition: transform 0.2s ease, background 0.2s ease;
         }
+        .hero-btn-primary:hover { background: #ea580c; transform: translateY(-1px); }
         .hero-btn-secondary {
-          background: transparent;
-          color: #111827;
-          border: 1.5px solid #374151;
-          padding: 15px 30px;
-          border-radius: 999px;
-          font-size: 15px;
-          font-weight: 600;
-          cursor: pointer;
+          background: rgba(255, 255, 255, 0.72); color: #0f172a; border: 1.5px solid #cbd5e1;
+          padding: 14px 30px; border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer;
+          transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+        }
+        .hero-btn-secondary:hover {
+          border-color: #f97316;
+          color: #f97316;
+          background: #ffffff;
         }
 
-        /* Laptop (<= 1100px) */
-        @media (max-width: 1100px) {
-          .hero-title {
-            font-size: 46px;
+        /* =========================================================
+           1. LAPTOP (1025px - 1280px)
+           ========================================================= */
+        @media (min-width: 1025px) and (max-width: 1280px) {
+          .hero-wrapper {
+            background-size: cover;
+            background-position: 86% center;
+            padding: 18px 24px 50px;
           }
-          .nav-links {
-            gap: 18px;
-          }
+          .nav-links { gap: 22px; }
+          .hero-content { max-width: 520px; }
+          .hero-title { font-size: 44px; line-height: 1.18; }
+          .hero-desc { font-size: 15.5px; max-width: 420px; }
+          .hero-btn-primary, .hero-btn-secondary { padding: 12px 26px; font-size: 14.5px; }
         }
 
-        /* Tablet (<= 900px) */
-        @media (max-width: 900px) {
-          .navbar {
-            padding: 12px 20px;
+        /* =========================================================
+           2. TABLET (768px - 1024px)
+           ========================================================= */
+        @media (min-width: 768px) and (max-width: 1024px) {
+          .hero-wrapper {
+            min-height: 580px;
+            background-size: cover;
+            background-position: 78% center;
+            padding: 16px 24px 44px;
           }
-          .nav-links,
-          .nav-cta-btn {
-            display: none;
-          }
-          .nav-actions {
-            gap: 8px;
-            margin-left: auto;
-            margin-right: 10px;
-          }
-          .mobile-toggle {
-            display: block;
-          }
+          .navbar { padding: 10px 18px; }
+          .nav-links, .nav-cta-btn { display: none; }
+          .nav-actions { margin-left: auto; margin-right: 10px; gap: 10px; }
+          .mobile-toggle { display: block; }
           .nav-links.active {
-            display: flex;
-            flex-direction: column;
-            position: absolute;
-            top: 68px;
-            left: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.98);
-            padding: 24px;
-            border-radius: 20px;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
-            gap: 18px;
+            display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.97); padding: 22px; border-radius: 20px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1); gap: 16px;
           }
-          .nav-dropdown {
-            right: -42px;
-            width: 300px;
-          }
-          .hero-wrapper {
-            min-height: auto;
-            background-position: 75% center;
-          }
+          .hero-section { padding-top: 30px; justify-content: center; }
           .hero-content {
-            background: rgba(255, 245, 238, 0.78);
-            backdrop-filter: blur(6px);
-            padding: 28px;
-            border-radius: 20px;
-          }
-          .hero-title {
-            font-size: 40px;
-          }
-        }
-
-        /* Mobile Large & Medium (<= 600px) */
-        @media (max-width: 600px) {
-          .hero-wrapper {
-            padding: 14px 16px 40px;
-            background-position: 70% bottom;
-          }
-          .nav-dropdown {
-            position: fixed;
-            top: 76px;
-            left: 16px;
-            right: 16px;
-            width: auto;
-          }
-          .hero-content {
-            padding: 22px 18px;
-            max-width: 100%;
-          }
-          .hero-title {
-            font-size: 32px;
-          }
-          .hero-desc {
-            font-size: 14px;
-          }
-          .hero-buttons {
-            flex-direction: column;
-          }
-          .hero-btn-primary,
-          .hero-btn-secondary {
-            width: 100%;
+            max-width: 500px;
+            align-items: center;
             text-align: center;
+            background: rgba(255, 250, 246, 0.62);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            padding: 30px 28px;
+            border-radius: 24px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
           }
+          .hero-badge { font-size: 10.5px; padding: 6px 15px; margin-bottom: 16px; }
+          .hero-title { font-size: 36px; line-height: 1.2; margin-bottom: 14px; }
+          .hero-desc { font-size: 14.5px; max-width: 410px; margin-bottom: 24px; color: #1e293b; }
+          .hero-buttons { justify-content: center; gap: 12px; }
+          .hero-btn-primary, .hero-btn-secondary { padding: 12px 24px; font-size: 14px; }
         }
 
-        /* Mobile Small (<= 380px) */
-        @media (max-width: 380px) {
-          .nav-logo {
-            font-size: 16px;
+        /* =========================================================
+           3. MOBILE LARGE (415px - 767px)  [425px وغیرہ کے لیے]
+           ========================================================= */
+        @media (min-width: 415px) and (max-width: 767px) {
+          .hero-wrapper {
+            min-height: 520px;
+            background-size: cover;
+            background-position: 74% center;
+            padding: 14px 16px 36px;
           }
-          .hero-title {
-            font-size: 27px;
+          .nav-logo { font-size: 18px; }
+          .navbar { padding: 10px 16px; }
+          .nav-links, .nav-cta-btn { display: none; }
+          .nav-actions { margin-left: auto; margin-right: 8px; gap: 6px; }
+          .mobile-toggle { display: block; font-size: 22px; }
+          .nav-links.active {
+            display: flex; flex-direction: column; position: absolute; top: 62px; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.97); padding: 20px; border-radius: 18px; gap: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
           }
-          .hero-badge {
-            font-size: 10px;
-            padding: 6px 12px;
+          .nav-dropdown { position: fixed; top: 74px; left: 16px; right: 16px; width: auto; }
+          .hero-section { padding-top: 26px; justify-content: center; }
+          .hero-content {
+            width: 100%;
+            max-width: 390px;
+            align-items: center;
+            text-align: center;
+            background: rgba(255, 250, 246, 0.60);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.68);
+            padding: 26px 20px;
+            border-radius: 22px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
           }
+          .hero-badge { font-size: 9.8px; padding: 5.5px 13px; margin-bottom: 14px; letter-spacing: 0.1em; }
+          .hero-title { font-size: 30px; line-height: 1.22; margin-bottom: 12px; }
+          .hero-desc { font-size: 13.8px; line-height: 1.58; margin-bottom: 20px; color: #1e293b; }
+          .hero-buttons { flex-direction: column; width: 100%; gap: 10px; }
+          .hero-btn-primary, .hero-btn-secondary { width: 100%; padding: 12px 20px; font-size: 14px; }
+        }
+
+        /* =========================================================
+           4. MOBILE MEDIUM (361px - 414px)  [375px وغیرہ کے لیے مکمل فکس]
+           ========================================================= */
+        @media (min-width: 361px) and (max-width: 414px) {
+          .hero-wrapper {
+            min-height: 490px;
+            background-size: auto 100%;
+            background-position: 70% center;
+            padding: 12px 14px 30px;
+          }
+          .nav-logo { font-size: 16.5px; }
+          .navbar { padding: 8px 14px; }
+          .nav-links, .nav-cta-btn { display: none; }
+          .nav-actions { margin-left: auto; margin-right: 6px; gap: 4px; }
+          .nav-icon-btn { width: 34px; height: 34px; }
+          .mobile-toggle { display: block; font-size: 21px; }
+          .nav-links.active {
+            display: flex; flex-direction: column; position: absolute; top: 58px; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.97); padding: 18px; border-radius: 16px; gap: 12px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
+          }
+          .nav-dropdown { position: fixed; top: 68px; left: 14px; right: 14px; width: auto; }
+          .hero-section { padding-top: 22px; justify-content: center; }
+          .hero-content {
+            width: 100%;
+            max-width: 345px;
+            align-items: center;
+            text-align: center;
+            background: rgba(255, 250, 246, 0.58);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            padding: 22px 16px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+          }
+          .hero-badge { font-size: 9px; padding: 5px 12px; margin-bottom: 12px; letter-spacing: 0.09em; }
+          .hero-title { font-size: 26px; line-height: 1.24; margin-bottom: 10px; }
+          .hero-desc { font-size: 13px; line-height: 1.54; margin-bottom: 18px; color: #1e293b; }
+          .hero-buttons { flex-direction: column; width: 100%; gap: 9px; }
+          .hero-btn-primary, .hero-btn-secondary { width: 100%; padding: 11px 18px; font-size: 13.5px; }
+        }
+
+        /* =========================================================
+           5. MOBILE SMALL (<= 360px)  [320px وغیرہ کے لیے]
+           ========================================================= */
+        @media (max-width: 360px) {
+          .hero-wrapper {
+            min-height: 450px;
+            background-size: auto 92%;
+            background-position: 68% bottom;
+            padding: 10px 10px 24px;
+          }
+          .nav-logo { font-size: 15px; }
+          .navbar { padding: 7px 11px; }
+          .nav-links, .nav-cta-btn { display: none; }
+          .nav-actions { margin-left: auto; margin-right: 4px; gap: 2px; }
+          .nav-icon-btn { width: 31px; height: 31px; }
+          .mobile-toggle { display: block; font-size: 20px; }
+          .nav-links.active {
+            display: flex; flex-direction: column; position: absolute; top: 54px; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.97); padding: 16px; border-radius: 14px; gap: 10px;
+          }
+          .nav-dropdown { position: fixed; top: 62px; left: 10px; right: 10px; width: auto; }
+          .hero-section { padding-top: 18px; justify-content: center; }
+          .hero-content {
+            width: 100%;
+            max-width: 100%;
+            align-items: center;
+            text-align: center;
+            background: rgba(255, 250, 246, 0.56);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.62);
+            padding: 18px 13px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+          }
+          .hero-badge { font-size: 8.4px; padding: 4.5px 10px; margin-bottom: 10px; letter-spacing: 0.07em; }
+          .hero-title { font-size: 23px; line-height: 1.25; margin-bottom: 9px; }
+          .hero-desc { font-size: 12.2px; line-height: 1.48; margin-bottom: 15px; color: #1e293b; }
+          .hero-buttons { flex-direction: column; width: 100%; gap: 8px; }
+          .hero-btn-primary, .hero-btn-secondary { width: 100%; padding: 10px 14px; font-size: 12.8px; }
         }
       `}</style>
 
       <div className="hero-wrapper">
-        {/* Floating Glass Navbar Inside Hero */}
+        {/* Navbar */}
         <div className="navbar-outer animate-fade-down">
           <header className="navbar">
             <a href="#" className="nav-logo">
@@ -630,7 +576,6 @@ const Hero = () => {
             </ul>
 
             <div className="nav-actions" ref={navActionsRef}>
-              {/* Search Button */}
               <button
                 type="button"
                 className="nav-icon-btn"
@@ -644,7 +589,6 @@ const Hero = () => {
                 </svg>
               </button>
 
-              {/* Cart Button with Live Number Badge */}
               <button
                 type="button"
                 className="nav-icon-btn"
@@ -662,14 +606,9 @@ const Hero = () => {
                 Start Your Design →
               </button>
 
-              {/* Working Search Dropdown */}
               {searchOpen && (
                 <div className="nav-dropdown">
                   <div className="search-input-wrap">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="11" cy="11" r="8"></circle>
-                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
                     <input
                       ref={searchInputRef}
                       type="text"
@@ -678,16 +617,6 @@ const Hero = () => {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                     />
-                    {searchQuery && (
-                      <button
-                        type="button"
-                        className="search-clear-btn"
-                        onClick={() => setSearchQuery("")}
-                        aria-label="Clear search"
-                      >
-                        ✕
-                      </button>
-                    )}
                   </div>
                   <div className="search-results">
                     {filteredResults.length > 0 ? (
@@ -706,29 +635,18 @@ const Hero = () => {
                         </a>
                       ))
                     ) : (
-                      <div className="search-empty">
-                        No products found for "{searchQuery}".
-                      </div>
+                      <div className="search-empty">No products found for "{searchQuery}".</div>
                     )}
                   </div>
                 </div>
               )}
 
-              {/* Working Cart Dropdown */}
               {cartOpen && (
                 <div className="nav-dropdown">
                   <div className="cart-header">
                     <span className="cart-title">Your Cart ({totalCount})</span>
-                    <button
-                      type="button"
-                      className="cart-close-btn"
-                      onClick={() => setCartOpen(false)}
-                      aria-label="Close cart"
-                    >
-                      ✕
-                    </button>
+                    <button type="button" className="cart-close-btn" onClick={() => setCartOpen(false)}>✕</button>
                   </div>
-
                   {cartItems.length > 0 ? (
                     <>
                       <div className="cart-list">
@@ -738,43 +656,18 @@ const Hero = () => {
                               <div className="cart-item-name">{item.name}</div>
                               <div className="cart-item-details">{item.details}</div>
                               <div className="cart-qty-row">
-                                <button
-                                  type="button"
-                                  className="qty-btn"
-                                  onClick={() => updateQty(item.id, -1)}
-                                  aria-label="Decrease quantity"
-                                >
-                                  −
-                                </button>
-                                <span style={{ fontSize: "13px", fontWeight: 700 }}>
-                                  {item.qty}
-                                </span>
-                                <button
-                                  type="button"
-                                  className="qty-btn"
-                                  onClick={() => updateQty(item.id, 1)}
-                                  aria-label="Increase quantity"
-                                >
-                                  +
-                                </button>
+                                <button type="button" className="qty-btn" onClick={() => updateQty(item.id, -1)}>−</button>
+                                <span style={{ fontSize: "13px", fontWeight: 700 }}>{item.qty}</span>
+                                <button type="button" className="qty-btn" onClick={() => updateQty(item.id, 1)}>+</button>
                               </div>
                             </div>
                             <div className="cart-item-right">
-                              <span className="cart-item-price">
-                                ${(item.price * item.qty).toFixed(2)}
-                              </span>
-                              <button
-                                type="button"
-                                className="cart-remove-btn"
-                                onClick={() => removeItem(item.id)}
-                              >
-                                Remove
-                              </button>
+                              <span className="cart-item-price">${(item.price * item.qty).toFixed(2)}</span>
+                              <button type="button" className="cart-remove-btn" onClick={() => removeItem(item.id)}>Remove</button>
                             </div>
                           </div>
                         ))}
                       </div>
-
                       <div className="cart-footer">
                         <div className="cart-total-row">
                           <span>Subtotal</span>
@@ -814,12 +707,14 @@ const Hero = () => {
           </header>
         </div>
 
-        {/* Hero Content */}
+        {/* Hero Section */}
         <section className="hero-section">
           <div className="hero-content animate-fade-up">
             <span className="hero-badge">YOUR IDEAS. BEAUTIFULLY PRINTED.</span>
             <h1 className="hero-title">
-              Make Your <span>Design Stand Out.</span> We'll Make It Print.
+              Make Your <span>Design</span> <br />
+              <span>Stand Out.</span> We'll <br />
+              Make It Print.
             </h1>
             <p className="hero-desc">
               From business cards to banners, create professional print materials with easy online design tools.

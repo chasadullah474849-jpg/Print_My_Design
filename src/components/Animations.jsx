@@ -8,7 +8,6 @@ const Animations = () => {
       "ontouchstart" in window || navigator.maxTouchPoints > 0;
     const cleanups = [];
 
-    // 1. Auto-tag sections, headings, and paragraphs for Jitter-style text reveals
     const tagElements = () => {
       document.querySelectorAll("section").forEach((el) => {
         if (!el.classList.contains("pmd-section-ready")) {
@@ -16,20 +15,17 @@ const Animations = () => {
         }
       });
 
-      // Headings: Split-Reveal + Blur Spin/Lift
       document.querySelectorAll("h1, h2, h3").forEach((el) => {
         if (el.closest(".navbar") || el.classList.contains("pmd-text-ready")) return;
         el.classList.add("pmd-text-ready", "pmd-jitter-heading");
       });
 
-      // Body & Eyebrows: Staggered snappy fade-up
       document.querySelectorAll("section p, .section-eyebrow").forEach((el) => {
         if (el.closest(".navbar") || el.classList.contains("pmd-text-ready")) return;
         el.classList.add("pmd-text-ready", "pmd-jitter-body");
       });
     };
 
-    // 2. Auto-attach Jitter-style Image Stretch + Ambient Background Ripple/Glow
     const attachImageEffects = () => {
       document.querySelectorAll("img").forEach((img) => {
         if (
@@ -59,13 +55,10 @@ const Animations = () => {
             parent.style.setProperty("--pmd-glow-y", `${(py * 100).toFixed(1)}%`);
             img.style.transform = `perspective(900px) rotateX(${rx.toFixed(
               2
-            )}deg) rotateY(${ry.toFixed(2)}deg) scale(1.04) translate3d(0, -4px, 0)`;
+            )}deg) rotateY(${ry.toFixed(2)}deg) scale(1.05) translate3d(0, -4px, 0)`;
           };
 
-          const onEnter = () => {
-            parent.classList.add("pmd-img-active");
-          };
-
+          const onEnter = () => parent.classList.add("pmd-img-active");
           const onLeave = () => {
             parent.classList.remove("pmd-img-active");
             img.style.transform = "";
@@ -84,9 +77,8 @@ const Animations = () => {
       });
     };
 
-    // 3. Scroll Reveal Observer
     const revealSelector =
-      ".pmd-section-ready, .pmd-text-ready, .animate-fade-up, .animate-scale-in, .animate-slide-left, .animate-slide-right, .jitter-stretch-text, .jitter-card-flip";
+      ".pmd-section-ready, .pmd-text-ready, .animate-fade-up, .animate-scale-in, .animate-slide-left, .animate-slide-right";
 
     const revealElement = (el) => {
       if (!el.classList.contains("in-view")) {
@@ -103,10 +95,7 @@ const Animations = () => {
           }
         });
       },
-      {
-        threshold: 0.06,
-        rootMargin: "0px 0px -20px 0px",
-      }
+      { threshold: 0.06, rootMargin: "0px 0px -20px 0px" }
     );
 
     const checkAndObserve = () => {
@@ -121,7 +110,6 @@ const Animations = () => {
       });
     };
 
-    // 4. Scroll Progress Bar
     const onScroll = () => {
       checkAndObserve();
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -145,13 +133,8 @@ const Animations = () => {
     const t1 = setTimeout(initAll, 120);
     const t2 = setTimeout(initAll, 450);
 
-    const mutationObserver = new MutationObserver(() => {
-      initAll();
-    });
-    mutationObserver.observe(document.body, {
-      childList: true,
-      subtree: true,
-    });
+    const mutationObserver = new MutationObserver(() => initAll());
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
@@ -169,7 +152,6 @@ const Animations = () => {
 
   return (
     <>
-      {/* Top Scroll Progress Bar */}
       <div className="pmd-scroll-progress-wrap" aria-hidden="true">
         <div className="pmd-scroll-progress-bar" ref={progressBarRef} />
       </div>
@@ -180,9 +162,6 @@ const Animations = () => {
           --pmd-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        /* =========================================
-           1. TOP SCROLL PROGRESS BAR
-           ========================================= */
         .pmd-scroll-progress-wrap {
           position: fixed;
           top: 0;
@@ -202,55 +181,34 @@ const Animations = () => {
           will-change: transform;
         }
 
-        /* =========================================
-           2. JITTER-STYLE TEXT ANIMATIONS
-           ========================================= */
-
-        /* Section Glide */
+        /* Animations */
         .pmd-section-ready {
           opacity: 0;
           transform: translate3d(0, 28px, 0);
-          transition:
-            opacity 0.75s var(--pmd-ease-jitter),
-            transform 0.75s var(--pmd-ease-jitter);
-          will-change: opacity, transform;
+          transition: opacity 0.75s var(--pmd-ease-jitter), transform 0.75s var(--pmd-ease-jitter);
         }
         .pmd-section-ready.in-view {
           opacity: 1 !important;
           transform: translate3d(0, 0, 0) !important;
         }
 
-        /* Jitter "Blurry Split Reveal" Heading */
         .pmd-jitter-heading {
           opacity: 0;
           filter: blur(8px);
-          clip-path: inset(0 0 100% 0);
-          transform: translate3d(0, 32px, 0) rotateX(10deg);
-          transform-origin: bottom center;
-          transition:
-            opacity 0.8s var(--pmd-ease-jitter),
-            filter 0.85s var(--pmd-ease-jitter),
-            clip-path 0.85s var(--pmd-ease-jitter),
-            transform 0.85s var(--pmd-ease-jitter);
-          will-change: opacity, filter, clip-path, transform;
+          transform: translate3d(0, 28px, 0);
+          transition: opacity 0.8s var(--pmd-ease-jitter), filter 0.8s var(--pmd-ease-jitter), transform 0.8s var(--pmd-ease-jitter);
         }
         .pmd-jitter-heading.in-view {
           opacity: 1 !important;
           filter: blur(0) !important;
-          clip-path: inset(0 0 0% 0) !important;
-          transform: translate3d(0, 0, 0) rotateX(0deg) !important;
+          transform: translate3d(0, 0, 0) !important;
         }
 
-        /* Jitter Staggered Body Reveal */
         .pmd-jitter-body {
           opacity: 0;
           filter: blur(4px);
-          transform: translate3d(0, 20px, 0);
-          transition:
-            opacity 0.75s var(--pmd-ease-jitter) 0.14s,
-            filter 0.75s var(--pmd-ease-jitter) 0.14s,
-            transform 0.75s var(--pmd-ease-jitter) 0.14s;
-          will-change: opacity, filter, transform;
+          transform: translate3d(0, 18px, 0);
+          transition: opacity 0.75s var(--pmd-ease-jitter) 0.12s, filter 0.75s var(--pmd-ease-jitter) 0.12s, transform 0.75s var(--pmd-ease-jitter) 0.12s;
         }
         .pmd-jitter-body.in-view {
           opacity: 1 !important;
@@ -258,109 +216,29 @@ const Animations = () => {
           transform: translate3d(0, 0, 0) !important;
         }
 
-        /* Optional Jitter "Snappy Text Stretch" class */
-        .jitter-stretch-text {
-          display: inline-block;
-          opacity: 0;
-          letter-spacing: 0.18em;
-          transform: scaleY(0.75) translate3d(0, 20px, 0);
-          transition:
-            opacity 0.7s var(--pmd-ease-jitter),
-            letter-spacing 0.85s var(--pmd-ease-spring),
-            transform 0.8s var(--pmd-ease-spring);
-        }
-        .jitter-stretch-text.in-view {
-          opacity: 1 !important;
-          letter-spacing: normal !important;
-          transform: scaleY(1) translate3d(0, 0, 0) !important;
-        }
-
-        /* Optional Jitter "Card Flip" Reveal class */
-        .jitter-card-flip {
-          opacity: 0;
-          transform: perspective(1000px) rotateY(-14deg) scale(0.94);
-          transition:
-            opacity 0.75s var(--pmd-ease-jitter),
-            transform 0.85s var(--pmd-ease-jitter);
-        }
-        .jitter-card-flip.in-view {
-          opacity: 1 !important;
-          transform: perspective(1000px) rotateY(0deg) scale(1) !important;
-        }
-
-        /* Optional Gradient Loop Background utility */
-        .jitter-gradient-bg {
-          background: linear-gradient(-45deg, #fff7ed, #ffedd5, #fed7aa, #ffffff);
-          background-size: 300% 300%;
-          animation: pmdGradientLoop 12s ease infinite;
-        }
-        @keyframes pmdGradientLoop {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-
-        /* Navbar Entrance */
-        .animate-fade-down {
-          animation: pmdNavDrop 0.7s var(--pmd-ease-jitter) forwards !important;
-        }
-        @keyframes pmdNavDrop {
-          from {
-            opacity: 0;
-            filter: blur(5px);
-            transform: translate3d(0, -18px, 0);
-          }
-          to {
-            opacity: 1;
-            filter: blur(0);
-            transform: translate3d(0, 0, 0);
-          }
-        }
-
-        /* Legacy class support */
-        .animate-fade-up {
-          opacity: 0;
-          transform: translate3d(0, 28px, 0);
-          transition: opacity 0.75s var(--pmd-ease-jitter), transform 0.75s var(--pmd-ease-jitter);
-        }
-        .animate-fade-up.in-view {
-          opacity: 1 !important;
-          transform: translate3d(0, 0, 0) !important;
-        }
-        .animate-scale-in {
-          opacity: 0;
-          transform: scale(0.92);
-          transition: opacity 0.7s var(--pmd-ease-spring), transform 0.7s var(--pmd-ease-spring);
-        }
-        .animate-scale-in.in-view {
-          opacity: 1 !important;
-          transform: scale(1) !important;
-        }
-
-        /* =========================================
-           3. IMAGE HOVER 3D TILT + AMBIENT RIPPLE BG
-           ========================================= */
+        /* Remove rectangular box & keep orange glow */
         .pmd-img-bg-host {
           position: relative;
           isolation: isolate;
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
         }
         .pmd-img-bg-host::before {
           content: "";
           position: absolute;
           inset: -14px;
-          border-radius: 26px;
+          border-radius: 50%;
           background: radial-gradient(
-            280px circle at var(--pmd-glow-x, 50%) var(--pmd-glow-y, 50%),
-            rgba(249, 115, 22, 0.28),
-            rgba(253, 186, 116, 0.16) 45%,
-            transparent 75%
+            circle at var(--pmd-glow-x, 50%) var(--pmd-glow-y, 50%),
+            rgba(249, 115, 22, 0.28) 0%,
+            rgba(253, 186, 116, 0.15) 45%,
+            transparent 72%
           );
           opacity: 0;
           transform: scale(0.9);
           filter: blur(20px);
-          transition:
-            opacity 0.45s var(--pmd-ease-jitter),
-            transform 0.45s var(--pmd-ease-jitter);
+          transition: opacity 0.45s var(--pmd-ease-jitter), transform 0.45s var(--pmd-ease-jitter);
           pointer-events: none;
           z-index: -1;
         }
@@ -369,52 +247,77 @@ const Animations = () => {
           opacity: 1;
           transform: scale(1.06);
         }
-
         .pmd-img-jitter {
           position: relative;
           z-index: 1;
-          transition:
-            transform 0.4s var(--pmd-ease-jitter),
-            box-shadow 0.45s var(--pmd-ease-jitter),
-            filter 0.4s ease !important;
-          will-change: transform;
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+          mix-blend-mode: multiply;
+          max-width: 100%;
+          height: auto;
+          transition: transform 0.4s var(--pmd-ease-jitter), filter 0.4s ease !important;
         }
         .pmd-img-bg-host.pmd-img-active .pmd-img-jitter,
         .pmd-img-jitter:hover {
-          box-shadow:
-            0 22px 44px -10px rgba(249, 115, 22, 0.28),
-            0 8px 20px -6px rgba(15, 23, 42, 0.12) !important;
-          filter: saturate(1.07) brightness(1.02);
+          filter: saturate(1.06) brightness(1.02) drop-shadow(0 14px 24px rgba(249, 115, 22, 0.24)) !important;
         }
 
-        /* =========================================
-           4. BUTTON & CARD HOVER MICRO-INTERACTIONS
-           ========================================= */
-        .btn-hover-effect {
-          position: relative;
-          overflow: hidden;
-          transition:
-            transform 0.3s var(--pmd-ease-spring),
-            box-shadow 0.28s ease !important;
-        }
-        .btn-hover-effect:hover {
-          transform: translate3d(0, -3px, 0) scale(1.03) !important;
-          box-shadow: 0 14px 28px rgba(249, 115, 22, 0.34) !important;
-        }
-        .btn-hover-effect:active {
-          transform: scale(0.96) !important;
+        /* =========================================================
+           GLOBAL RESPONSIVE SYSTEM (5 DIFFERENT SCREEN BREAKPOINTS)
+           ========================================================= */
+
+        /* 1. Laptop (1025px - 1280px) */
+        @media (min-width: 1025px) and (max-width: 1280px) {
+          section h2 { font-size: 36px !important; line-height: 1.2 !important; }
+          section h3 { font-size: 20px !important; }
+          section p { font-size: 15.5px !important; line-height: 1.65 !important; }
+          section img { max-width: 95% !important; }
         }
 
-        .card-hover-effect {
-          transition:
-            transform 0.38s var(--pmd-ease-jitter),
-            box-shadow 0.38s var(--pmd-ease-jitter),
-            border-color 0.3s ease !important;
+        /* 2. Tablet (768px - 1024px) */
+        @media (min-width: 768px) and (max-width: 1024px) {
+          section { padding-left: 28px !important; padding-right: 28px !important; }
+          section h2 { font-size: 31px !important; line-height: 1.22 !important; }
+          section h3 { font-size: 18.5px !important; }
+          section p { font-size: 15px !important; line-height: 1.6 !important; }
+          section img { max-width: 88% !important; margin-left: auto; margin-right: auto; }
         }
-        .card-hover-effect:hover {
-          transform: translate3d(0, -6px, 0) scale(1.01) !important;
-          box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1) !important;
-          border-color: rgba(249, 115, 22, 0.5) !important;
+
+        /* 3. Mobile Large (415px - 767px) */
+        @media (min-width: 415px) and (max-width: 767px) {
+          section { padding-left: 20px !important; padding-right: 20px !important; }
+          section h2 { font-size: 24px !important; line-height: 1.28 !important; text-align: center !important; }
+          section h3 { font-size: 17px !important; }
+          section p { font-size: 14.5px !important; line-height: 1.6 !important; }
+          section img { max-width: 85% !important; display: block; margin: 0 auto; }
+        }
+
+        /* 4. Mobile Medium (361px - 414px) */
+        @media (min-width: 361px) and (max-width: 414px) {
+          section { padding-left: 16px !important; padding-right: 16px !important; }
+          section h2 { font-size: 19px !important; line-height: 1.32 !important; text-align: center !important; }
+          section h3 { font-size: 16px !important; }
+          section p { font-size: 13.5px !important; line-height: 1.55 !important; }
+          section img { max-width: 92% !important; display: block; margin: 0 auto; }
+        }
+
+        /* 5. Mobile Small (<= 360px) */
+        @media (max-width: 360px) {
+          section { padding-left: 12px !important; padding-right: 12px !important; }
+          .why-title,
+          section h2 {
+            font-size: 16.5px !important;
+            line-height: 1.35 !important;
+            letter-spacing: -0.015em !important;
+            text-align: center !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            padding: 0 4px !important;
+          }
+          section h3 { font-size: 15px !important; }
+          section p { font-size: 13px !important; line-height: 1.5 !important; }
+          section img { max-width: 98% !important; display: block; margin: 0 auto; }
         }
       `}</style>
     </>
