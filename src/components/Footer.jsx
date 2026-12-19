@@ -60,11 +60,14 @@ const Footer = () => {
   return (
     <>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+
         .pmd-footer {
           width: 100%;
           background: #ffffff;
-          border-top: 1px solid #f3f4f6;
+          border-top: 1px solid #f1f5f9;
           overflow: hidden;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
         .pmd-footer-main {
           max-width: 1200px;
@@ -76,11 +79,12 @@ const Footer = () => {
           align-items: start;
         }
         .pmd-footer-logo {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
           font-size: 26px;
-          font-weight: 900;
-          line-height: 1.05;
-          letter-spacing: -0.5px;
-          color: #0b1320;
+          font-weight: 800;
+          line-height: 1.08;
+          letter-spacing: -0.025em;
+          color: #0f172a;
           margin-bottom: 18px;
           text-transform: uppercase;
         }
@@ -89,18 +93,20 @@ const Footer = () => {
           color: #f97316;
         }
         .pmd-footer-tagline {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
           font-size: 14.5px;
-          color: #4b5563;
-          line-height: 1.55;
+          font-weight: 400;
+          color: #475569;
+          line-height: 1.6;
           max-width: 290px;
-          margin-bottom: 22px;
+          margin: 0 0 22px;
         }
         .pmd-footer-tagline strong {
-          color: #1f2937;
-          font-weight: 700;
+          color: #0f172a;
+          font-weight: 600;
         }
 
-        /* نئے سوشل میڈیا آئیکنز کا اسٹائل */
+        /* سوشل میڈیا آئیکنز کا اسٹائل */
         .pmd-social-icons {
           display: flex;
           align-items: center;
@@ -110,26 +116,30 @@ const Footer = () => {
           width: 42px;
           height: 42px;
           border-radius: 50%;
-          background: #fff0e5;
-          color: #0b1320;
+          background: #fff3ea;
+          color: #0f172a;
+          border: 1px solid rgba(249, 115, 22, 0.2);
           display: inline-flex;
           align-items: center;
           justify-content: center;
           text-decoration: none;
-          transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+          transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
         .pmd-social-icon-link:hover {
           background: #f97316;
           color: #ffffff;
+          border-color: #f97316;
           transform: translateY(-3px);
-          box-shadow: 0 8px 18px rgba(249, 115, 22, 0.28);
+          box-shadow: 0 8px 18px rgba(249, 115, 22, 0.26);
         }
 
         .pmd-footer-col-title {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
           font-size: 19px;
           font-weight: 800;
-          color: #0b1320;
-          margin-bottom: 20px;
+          color: #0f172a;
+          letter-spacing: -0.015em;
+          margin: 0 0 20px;
         }
         .pmd-footer-list {
           list-style: none;
@@ -140,18 +150,19 @@ const Footer = () => {
           gap: 14px;
         }
         .pmd-footer-link {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
           display: flex;
           align-items: center;
           justify-content: space-between;
           max-width: 230px;
           text-decoration: none;
-          color: #374151;
+          color: #475569;
           font-size: 15px;
           font-weight: 500;
           transition: color 0.25s ease, transform 0.25s ease;
         }
         .pmd-footer-link.bold {
-          color: #0b1320;
+          color: #0f172a;
           font-weight: 700;
         }
         .pmd-footer-link:hover {
@@ -186,86 +197,68 @@ const Footer = () => {
           padding: 18px 24px;
         }
         .pmd-copyright {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
           font-size: 13.5px;
-          color: #4b5563;
+          color: #475569;
           font-weight: 500;
           margin: 0;
         }
 
-        /* Laptop (<= 1024px) */
-        @media (max-width: 1024px) {
-          .pmd-footer-main {
-            gap: 36px;
-            padding: 56px 24px 40px;
-          }
-          .pmd-footer-link {
-            max-width: 200px;
-          }
+        /* 1. Laptop (1025px - 1280px) */
+        @media (min-width: 1025px) and (max-width: 1280px) {
+          .pmd-footer-main { gap: 36px; padding: 56px 24px 42px; }
+          .pmd-footer-logo { font-size: 24px; }
+          .pmd-footer-col-title { font-size: 18px; }
+          .pmd-footer-link { max-width: 205px; font-size: 14.5px; }
         }
 
-        /* Tablet (<= 820px) */
-        @media (max-width: 820px) {
-          .pmd-footer-main {
-            grid-template-columns: 1fr 1fr;
-            gap: 36px 28px;
-            padding: 48px 20px 36px;
-          }
-          .pmd-footer-brand {
-            grid-column: 1 / -1;
-          }
-          .pmd-footer-tagline {
-            max-width: 100%;
-          }
-          .pmd-footer-link {
-            max-width: 100%;
-          }
+        /* 2. Tablet (768px - 1024px) */
+        @media (min-width: 768px) and (max-width: 1024px) {
+          .pmd-footer-main { grid-template-columns: 1fr 1fr; gap: 36px 28px; padding: 48px 24px 36px; }
+          .pmd-footer-brand { grid-column: 1 / -1; }
+          .pmd-footer-tagline { max-width: 100%; }
+          .pmd-footer-link { max-width: 100%; }
         }
 
-        /* Mobile Large & Medium (<= 560px) */
-        @media (max-width: 560px) {
-          .pmd-footer-main {
-            grid-template-columns: 1fr;
-            gap: 32px;
-            padding: 40px 16px 32px;
-          }
-          .pmd-footer-logo {
-            font-size: 23px;
-          }
-          .pmd-footer-col-title {
-            font-size: 17px;
-            margin-bottom: 14px;
-          }
-          .pmd-footer-bottom-inner {
-            padding: 16px;
-            text-align: center;
-          }
-          .pmd-copyright {
-            font-size: 12.5px;
-          }
+        /* 3. Mobile Large (415px - 767px) */
+        @media (min-width: 415px) and (max-width: 767px) {
+          .pmd-footer-main { grid-template-columns: 1fr; gap: 32px; padding: 42px 18px 32px; }
+          .pmd-footer-logo { font-size: 23px; }
+          .pmd-footer-tagline { font-size: 14px; max-width: 100%; }
+          .pmd-footer-col-title { font-size: 17.5px; margin-bottom: 14px; }
+          .pmd-footer-link { max-width: 100%; font-size: 14.5px; }
+          .pmd-footer-bottom-inner { padding: 16px 18px; text-align: center; }
+          .pmd-copyright { font-size: 12.8px; }
         }
 
-        /* Mobile Small (<= 380px) */
-        @media (max-width: 380px) {
-          .pmd-footer-logo {
-            font-size: 21px;
-          }
-          .pmd-footer-tagline {
-            font-size: 13.5px;
-          }
-          .pmd-social-icon-link {
-            width: 38px;
-            height: 38px;
-          }
-          .pmd-footer-link {
-            font-size: 14px;
-          }
-          .pmd-copyright {
-            font-size: 11.5px;
-          }
+        /* 4. Mobile Medium (361px - 414px) */
+        @media (min-width: 361px) and (max-width: 414px) {
+          .pmd-footer-main { grid-template-columns: 1fr; gap: 28px; padding: 36px 14px 28px; }
+          .pmd-footer-logo { font-size: 22px; }
+          .pmd-footer-tagline { font-size: 13.5px; max-width: 100%; }
+          .pmd-social-icon-link { width: 38px; height: 38px; }
+          .pmd-footer-col-title { font-size: 17px; margin-bottom: 12px; }
+          .pmd-footer-link { max-width: 100%; font-size: 14px; }
+          .pmd-footer-bottom-inner { padding: 14px 14px; text-align: center; }
+          .pmd-copyright { font-size: 12px; }
+        }
+
+        /* 5. Mobile Small (<= 360px) */
+        @media (max-width: 360px) {
+          .pmd-footer-main { grid-template-columns: 1fr; gap: 24px; padding: 32px 10px 24px; }
+          .pmd-footer-logo { font-size: 20px; }
+          .pmd-footer-tagline { font-size: 13px; max-width: 100%; margin-bottom: 18px; }
+          .pmd-social-icons { gap: 10px; }
+          .pmd-social-icon-link { width: 36px; height: 36px; }
+          .pmd-footer-col-title { font-size: 16px; margin-bottom: 12px; }
+          .pmd-footer-list { gap: 12px; }
+          .pmd-footer-link { max-width: 100%; font-size: 13.5px; }
+          .pmd-footer-bottom-inner { padding: 14px 10px; text-align: center; }
+          .pmd-copyright { font-size: 11.5px; }
         }
       `}</style>
 
-      <footer className="pmd-footer">
+      <footer id="contact" className="pmd-footer">
         <div className="pmd-footer-main">
           {/* Brand Column */}
           <div className="pmd-footer-brand animate-fade-up">

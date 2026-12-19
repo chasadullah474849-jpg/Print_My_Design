@@ -25,10 +25,13 @@ const WhyChooseUs = () => {
   return (
     <>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+
         .why-section {
           padding: 80px 24px;
           background: #ffffff;
           text-align: center;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
         .why-container {
           max-width: 1180px;
@@ -36,23 +39,30 @@ const WhyChooseUs = () => {
         }
         .why-badge {
           display: inline-block;
-          background: #fff1e6;
-          color: #111827;
-          font-size: 13px;
-          font-weight: 800;
-          letter-spacing: 0.5px;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          background: #fff3ea;
+          color: #1e293b;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.12em;
           text-transform: uppercase;
-          padding: 8px 20px;
+          padding: 7px 16px;
           border-radius: 999px;
-          margin-bottom: 20px;
+          border: 1px solid rgba(249, 115, 22, 0.22);
+          margin-bottom: 18px;
         }
         .why-heading {
-          font-size: 38px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 42px;
           font-weight: 800;
-          color: #0b1320;
-          line-height: 1.2;
-          margin-bottom: 48px;
-          letter-spacing: -0.5px;
+          color: #0f172a;
+          line-height: 1.18;
+          margin: 0 auto 48px;
+          letter-spacing: -0.025em;
+          max-width: 780px;
+        }
+        .why-heading span {
+          color: #f97316;
         }
         .why-grid {
           display: grid;
@@ -93,59 +103,86 @@ const WhyChooseUs = () => {
           transform: scale(1.08);
         }
         .why-card h3 {
-          font-size: 21px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 20px;
           font-weight: 800;
-          color: #0b1320;
-          margin-bottom: 12px;
+          color: #0f172a;
+          margin: 0 0 10px;
+          letter-spacing: -0.015em;
         }
         .why-card p {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
           font-size: 15px;
-          color: #374151;
-          line-height: 1.5;
+          color: #475569;
+          line-height: 1.6;
           max-width: 260px;
           margin: 0 auto;
         }
 
-        /* Laptop (<= 1024px) */
-        @media (max-width: 1024px) {
+        /* 1. Laptop (1025px - 1280px) */
+        @media (min-width: 1025px) and (max-width: 1280px) {
           .why-heading {
-            font-size: 32px;
+            font-size: 38px;
+            line-height: 1.2;
           }
           .why-grid {
-            gap: 20px;
+            gap: 22px;
           }
           .why-card {
-            padding: 32px 20px;
+            padding: 34px 22px;
           }
           .why-icon-wrap {
-            width: 96px;
-            height: 96px;
+            width: 98px;
+            height: 98px;
           }
         }
 
-        /* Tablet (<= 820px) */
-        @media (max-width: 820px) {
+        /* 2. Tablet (768px - 1024px) */
+        @media (min-width: 768px) and (max-width: 1024px) {
           .why-section {
-            padding: 64px 20px;
+            padding: 64px 24px;
+          }
+          .why-badge {
+            font-size: 10.5px;
+            padding: 6px 14px;
+          }
+          .why-heading {
+            font-size: 32px;
+            line-height: 1.22;
+            margin-bottom: 38px;
           }
           .why-grid {
             grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
           }
           .why-card:last-child {
             grid-column: 1 / -1;
-            max-width: 420px;
+            max-width: 400px;
             width: 100%;
             margin: 0 auto;
           }
+          .why-card {
+            padding: 32px 22px;
+          }
+          .why-icon-wrap {
+            width: 94px;
+            height: 94px;
+          }
         }
 
-        /* Mobile Large & Medium (<= 600px) */
-        @media (max-width: 600px) {
+        /* 3. Mobile Large (415px - 767px) */
+        @media (min-width: 415px) and (max-width: 767px) {
           .why-section {
-            padding: 50px 16px;
+            padding: 52px 18px;
+          }
+          .why-badge {
+            font-size: 9.8px;
+            padding: 5.5px 13px;
+            margin-bottom: 14px;
           }
           .why-heading {
-            font-size: 26px;
+            font-size: 25px;
+            line-height: 1.26;
             margin-bottom: 32px;
           }
           .why-grid {
@@ -163,21 +200,81 @@ const WhyChooseUs = () => {
             height: 88px;
           }
           .why-card h3 {
-            font-size: 19px;
+            font-size: 18.5px;
           }
           .why-card p {
             font-size: 14px;
           }
         }
 
-        /* Mobile Small (<= 380px) */
-        @media (max-width: 380px) {
+        /* 4. Mobile Medium (361px - 414px) */
+        @media (min-width: 361px) and (max-width: 414px) {
+          .why-section {
+            padding: 46px 14px;
+          }
           .why-badge {
-            font-size: 11px;
-            padding: 6px 14px;
+            font-size: 9px;
+            padding: 5px 12px;
+            margin-bottom: 12px;
+            letter-spacing: 0.1em;
           }
           .why-heading {
-            font-size: 22px;
+            font-size: 20px;
+            line-height: 1.3;
+            margin-bottom: 28px;
+          }
+          .why-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+          }
+          .why-card {
+            padding: 26px 18px;
+          }
+          .why-icon-wrap {
+            width: 80px;
+            height: 80px;
+          }
+          .why-card h3 {
+            font-size: 17.5px;
+          }
+          .why-card p {
+            font-size: 13.5px;
+          }
+        }
+
+        /* 5. Mobile Small (<= 360px) */
+        @media (max-width: 360px) {
+          .why-section {
+            padding: 40px 10px;
+          }
+          .why-badge {
+            font-size: 8.5px;
+            padding: 4.5px 10px;
+            margin-bottom: 10px;
+            letter-spacing: 0.08em;
+          }
+          .why-heading {
+            font-size: 17px;
+            line-height: 1.34;
+            letter-spacing: -0.015em;
+            margin-bottom: 24px;
+          }
+          .why-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+          }
+          .why-card {
+            padding: 22px 14px;
+          }
+          .why-icon-wrap {
+            width: 72px;
+            height: 72px;
+          }
+          .why-card h3 {
+            font-size: 16.5px;
+          }
+          .why-card p {
+            font-size: 12.8px;
           }
         }
       `}</style>
@@ -187,7 +284,8 @@ const WhyChooseUs = () => {
           <div className="animate-fade-up">
             <span className="why-badge">WHY PRINT MY DESIGN.</span>
             <h2 className="why-heading">
-              Better Design. Better Printing. A<br />Smoother Experience.
+              Better Design. Better <span>Printing.</span>
+              <br />A Smoother <span>Experience.</span>
             </h2>
           </div>
 

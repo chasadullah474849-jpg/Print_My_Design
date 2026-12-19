@@ -348,7 +348,11 @@ const Hero = () => {
           margin: 0 0 18px 0;
           letter-spacing: -0.025em;
         }
-        .hero-title span { color: #f97316; }
+        .hero-title span {
+          color: #f97316;
+          font-weight: 800;
+          -webkit-text-stroke: 0.4px #f97316;
+        }
         .hero-desc {
           font-size: 16.5px;
           font-weight: 400;
@@ -376,9 +380,7 @@ const Hero = () => {
           background: #ffffff;
         }
 
-        /* =========================================================
-           1. LAPTOP (1025px - 1280px)
-           ========================================================= */
+        /* 1. LAPTOP (1025px - 1280px) */
         @media (min-width: 1025px) and (max-width: 1280px) {
           .hero-wrapper {
             background-size: cover;
@@ -392,9 +394,7 @@ const Hero = () => {
           .hero-btn-primary, .hero-btn-secondary { padding: 12px 26px; font-size: 14.5px; }
         }
 
-        /* =========================================================
-           2. TABLET (768px - 1024px)
-           ========================================================= */
+        /* 2. TABLET (768px - 1024px) */
         @media (min-width: 768px) and (max-width: 1024px) {
           .hero-wrapper {
             min-height: 580px;
@@ -431,9 +431,7 @@ const Hero = () => {
           .hero-btn-primary, .hero-btn-secondary { padding: 12px 24px; font-size: 14px; }
         }
 
-        /* =========================================================
-           3. MOBILE LARGE (415px - 767px)  [425px وغیرہ کے لیے]
-           ========================================================= */
+        /* 3. MOBILE LARGE (415px - 767px) */
         @media (min-width: 415px) and (max-width: 767px) {
           .hero-wrapper {
             min-height: 520px;
@@ -473,9 +471,7 @@ const Hero = () => {
           .hero-btn-primary, .hero-btn-secondary { width: 100%; padding: 12px 20px; font-size: 14px; }
         }
 
-        /* =========================================================
-           4. MOBILE MEDIUM (361px - 414px)  [375px وغیرہ کے لیے مکمل فکس]
-           ========================================================= */
+        /* 4. MOBILE MEDIUM (361px - 414px) */
         @media (min-width: 361px) and (max-width: 414px) {
           .hero-wrapper {
             min-height: 490px;
@@ -516,9 +512,7 @@ const Hero = () => {
           .hero-btn-primary, .hero-btn-secondary { width: 100%; padding: 11px 18px; font-size: 13.5px; }
         }
 
-        /* =========================================================
-           5. MOBILE SMALL (<= 360px)  [320px وغیرہ کے لیے]
-           ========================================================= */
+        /* 5. MOBILE SMALL (<= 360px) */
         @media (max-width: 360px) {
           .hero-wrapper {
             min-height: 450px;
@@ -572,7 +566,7 @@ const Hero = () => {
               <li><a href="#who-its-for" onClick={() => setMenuOpen(false)}>Who It's For</a></li>
               <li><a href="#how-it-works" onClick={() => setMenuOpen(false)}>How It Works</a></li>
               <li><a href="#our-work" onClick={() => setMenuOpen(false)}>Our Work</a></li>
-              <li><a href="#faq" onClick={() => setMenuOpen(false)}>Contact</a></li>
+              <li><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a></li>
             </ul>
 
             <div className="nav-actions" ref={navActionsRef}>

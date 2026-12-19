@@ -27,6 +27,11 @@ html {
   font-size: 16px;
 }
 
+section,
+footer {
+  scroll-margin-top: 80px; /* تاکہ Navbar لنک پر کلک کرنے پر ہیڈنگ نہ چھپے */
+}
+
 body {
   background-color: var(--bg-white);
   color: var(--text-dark);
@@ -67,6 +72,35 @@ a {
   color: var(--text-dark);
   margin-bottom: 48px;
   line-height: 1.25;
+}
+
+/* ================================================= */
+/* تمام سیکشنز کی ہیڈنگز کو مکمل بولڈ اور بلیک کرنا */
+/* ================================================= */
+.hero-title,
+.ngp-heading,
+.faq-heading,
+.pmd-footer-col-title,
+.section-heading,
+section h1,
+section h2,
+section h3 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-weight: 800 !important;
+  color: #0b1320 !important; /* خالص کالا چاہیے تو #000000 کر دیں */
+  -webkit-text-stroke: 0.45px #0b1320 !important;
+}
+
+/* ہیڈنگ کے اندر موجود اورنج رنگ (span) کو ویسا ہی اورنج لیکن بولڈ رکھنا */
+.hero-title span,
+.ngp-heading .ngp-highlight,
+.faq-heading span,
+.section-heading span,
+section h1 span,
+section h2 span {
+  color: #f97316 !important;
+  font-weight: 800 !important;
+  -webkit-text-stroke: 0.45px #f97316 !important;
 }
 
 /* Common Buttons */

@@ -26,6 +26,8 @@ const StartFromScratch = () => {
   return (
     <>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+
         .sfs-section {
           width: 100%;
           min-height: 620px;
@@ -34,10 +36,11 @@ const StartFromScratch = () => {
           background-size: cover;
           background-position: right center;
           background-repeat: no-repeat;
-          padding: 80px 24px;
+          padding: 72px 24px;
           display: flex;
           align-items: center;
           overflow: hidden;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
         .sfs-container {
           max-width: 1200px;
@@ -50,27 +53,38 @@ const StartFromScratch = () => {
           max-width: 520px;
         }
         .sfs-eyebrow {
-          font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 1px;
-          color: #111827;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          background: rgba(255, 243, 234, 0.92);
+          color: #1e293b;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.12em;
           text-transform: uppercase;
-          margin-bottom: 14px;
+          padding: 7px 16px;
+          border-radius: 999px;
+          border: 1px solid rgba(249, 115, 22, 0.22);
+          margin-bottom: 18px;
           display: inline-block;
         }
         .sfs-heading {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
           font-size: 40px;
           font-weight: 800;
-          color: #0b1320;
-          line-height: 1.15;
-          margin-bottom: 16px;
-          letter-spacing: -0.6px;
+          color: #0f172a;
+          line-height: 1.18;
+          margin: 0 0 16px;
+          letter-spacing: -0.025em;
+        }
+        .sfs-heading span {
+          color: #f97316;
         }
         .sfs-desc {
-          font-size: 15px;
-          color: #4b5563;
-          line-height: 1.6;
-          margin-bottom: 30px;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          font-size: 15.5px;
+          font-weight: 400;
+          color: #475569;
+          line-height: 1.65;
+          margin: 0 0 30px;
         }
         .sfs-list {
           display: flex;
@@ -81,20 +95,21 @@ const StartFromScratch = () => {
         .sfs-card {
           background: rgba(255, 255, 255, 0.94);
           backdrop-filter: blur(8px);
-          border: 1px solid #f3f4f6;
-          border-radius: 14px;
-          padding: 14px 18px;
+          -webkit-backdrop-filter: blur(8px);
+          border: 1px solid #f1f5f9;
+          border-radius: 16px;
+          padding: 15px 18px;
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 16px;
-          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+          box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
           transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
           cursor: pointer;
         }
         .sfs-card:hover {
           transform: translateX(6px);
-          box-shadow: 0 10px 26px rgba(249, 115, 22, 0.12);
+          box-shadow: 0 12px 28px rgba(249, 115, 22, 0.12);
           border-color: #fed7aa;
         }
         .sfs-card-left {
@@ -116,101 +131,200 @@ const StartFromScratch = () => {
           object-fit: contain;
         }
         .sfs-card-title {
-          font-size: 16px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 16.5px;
           font-weight: 800;
-          color: #0b1320;
+          color: #0f172a;
+          letter-spacing: -0.015em;
           margin-bottom: 3px;
         }
         .sfs-card-desc {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
           font-size: 13px;
-          color: #4b5563;
-          line-height: 1.35;
+          font-weight: 400;
+          color: #475569;
+          line-height: 1.45;
         }
         .sfs-arrow-btn {
-          width: 28px;
-          height: 28px;
+          width: 30px;
+          height: 30px;
           border-radius: 50%;
-          background: #fff1e6;
+          background: #fff3ea;
           color: #f97316;
-          border: none;
+          border: 1px solid rgba(249, 115, 22, 0.2);
           display: inline-flex;
           align-items: center;
           justify-content: center;
           font-size: 14px;
           font-weight: 700;
           flex-shrink: 0;
-          transition: background 0.25s ease, color 0.25s ease;
+          cursor: pointer;
+          transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
         }
         .sfs-card:hover .sfs-arrow-btn {
           background: #f97316;
           color: #ffffff;
+          transform: translateX(3px);
         }
         .sfs-cta-btn {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
           background: #f97316;
           color: #ffffff;
           border: none;
-          padding: 15px 30px;
-          border-radius: 12px;
+          padding: 14px 32px;
+          border-radius: 999px;
           font-size: 15px;
-          font-weight: 700;
+          font-weight: 600;
           cursor: pointer;
-          box-shadow: 0 8px 22px rgba(249, 115, 22, 0.28);
+          box-shadow: 0 8px 22px rgba(249, 115, 22, 0.26);
+          transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .sfs-cta-btn:hover {
+          background: #ea580c;
+          transform: translateY(-1px);
         }
 
-        /* Laptop (<= 1100px) */
-        @media (max-width: 1100px) {
-          .sfs-heading {
-            font-size: 34px;
+        /* 1. Laptop (1025px - 1280px) */
+        @media (min-width: 1025px) and (max-width: 1280px) {
+          .sfs-section {
+            padding: 64px 24px;
           }
           .sfs-content {
             max-width: 470px;
           }
+          .sfs-heading {
+            font-size: 36px;
+            line-height: 1.2;
+          }
+          .sfs-desc {
+            font-size: 14.8px;
+          }
+          .sfs-card-title {
+            font-size: 15.8px;
+          }
         }
 
-        /* Tablet (<= 900px) */
-        @media (max-width: 900px) {
+        /* 2. Tablet (768px - 1024px) */
+        @media (min-width: 768px) and (max-width: 1024px) {
           .sfs-section {
-            padding: 64px 20px;
+            padding: 56px 24px;
             background-position: 80% center;
           }
           .sfs-content {
-            background: rgba(255, 246, 239, 0.85);
-            backdrop-filter: blur(8px);
-            padding: 30px;
-            border-radius: 20px;
-            max-width: 540px;
+            background: rgba(255, 250, 246, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            padding: 30px 28px;
+            border-radius: 22px;
+            max-width: 520px;
+          }
+          .sfs-eyebrow {
+            font-size: 10.5px;
+            padding: 6px 14px;
           }
           .sfs-heading {
-            font-size: 30px;
+            font-size: 31px;
+            line-height: 1.22;
+          }
+          .sfs-desc {
+            font-size: 14.5px;
+            margin-bottom: 24px;
           }
         }
 
-        /* Mobile Large & Medium (<= 600px) */
-        @media (max-width: 600px) {
+        /* 3. Mobile Large (415px - 767px) */
+        @media (min-width: 415px) and (max-width: 767px) {
           .sfs-section {
-            padding: 48px 16px;
+            padding: 44px 18px;
             min-height: auto;
-            background-position: 75% bottom;
+            background-position: 76% bottom;
           }
           .sfs-content {
-            padding: 22px 16px;
+            background: rgba(255, 250, 246, 0.74);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            padding: 24px 20px;
+            border-radius: 20px;
             max-width: 100%;
+          }
+          .sfs-eyebrow {
+            font-size: 9.8px;
+            padding: 5.5px 13px;
+            margin-bottom: 14px;
           }
           .sfs-heading {
             font-size: 25px;
+            line-height: 1.26;
           }
           .sfs-desc {
-            font-size: 14px;
+            font-size: 13.8px;
+            margin-bottom: 22px;
           }
           .sfs-card {
-            padding: 12px 14px;
+            padding: 13px 14px;
           }
           .sfs-icon-box {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
           }
           .sfs-card-title {
-            font-size: 15px;
+            font-size: 15.2px;
+          }
+          .sfs-card-desc {
+            font-size: 12.5px;
+          }
+          .sfs-cta-btn {
+            width: 100%;
+            text-align: center;
+            padding: 13px 24px;
+          }
+        }
+
+        /* 4. Mobile Medium (361px - 414px) */
+        @media (min-width: 361px) and (max-width: 414px) {
+          .sfs-section {
+            padding: 38px 14px;
+            min-height: auto;
+            background-position: 72% bottom;
+          }
+          .sfs-content {
+            background: rgba(255, 250, 246, 0.74);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            padding: 20px 16px;
+            border-radius: 18px;
+            max-width: 100%;
+          }
+          .sfs-eyebrow {
+            font-size: 9px;
+            padding: 5px 12px;
+            margin-bottom: 12px;
+            letter-spacing: 0.1em;
+          }
+          .sfs-heading {
+            font-size: 22px;
+            line-height: 1.3;
+          }
+          .sfs-desc {
+            font-size: 13px;
+            margin-bottom: 20px;
+          }
+          .sfs-card {
+            padding: 12px 12px;
+            gap: 10px;
+          }
+          .sfs-card-left {
+            gap: 12px;
+          }
+          .sfs-icon-box {
+            width: 38px;
+            height: 38px;
+          }
+          .sfs-card-title {
+            font-size: 14.5px;
           }
           .sfs-card-desc {
             font-size: 12px;
@@ -218,13 +332,45 @@ const StartFromScratch = () => {
           .sfs-cta-btn {
             width: 100%;
             text-align: center;
+            padding: 12px 20px;
+            font-size: 14px;
           }
         }
 
-        /* Mobile Small (<= 380px) */
-        @media (max-width: 380px) {
+        /* 5. Mobile Small (<= 360px) */
+        @media (max-width: 360px) {
+          .sfs-section {
+            padding: 32px 10px;
+            min-height: auto;
+            background-position: 70% bottom;
+          }
+          .sfs-content {
+            background: rgba(255, 250, 246, 0.76);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            padding: 18px 13px;
+            border-radius: 16px;
+            max-width: 100%;
+          }
+          .sfs-eyebrow {
+            font-size: 8.5px;
+            padding: 4.5px 10px;
+            margin-bottom: 10px;
+            letter-spacing: 0.08em;
+          }
           .sfs-heading {
-            font-size: 22px;
+            font-size: 19px;
+            line-height: 1.32;
+            letter-spacing: -0.015em;
+          }
+          .sfs-desc {
+            font-size: 12.2px;
+            margin-bottom: 16px;
+          }
+          .sfs-card {
+            padding: 10px 10px;
+            gap: 8px;
           }
           .sfs-card-left {
             gap: 10px;
@@ -232,6 +378,23 @@ const StartFromScratch = () => {
           .sfs-icon-box {
             width: 34px;
             height: 34px;
+          }
+          .sfs-card-title {
+            font-size: 13.8px;
+          }
+          .sfs-card-desc {
+            font-size: 11.5px;
+          }
+          .sfs-arrow-btn {
+            width: 26px;
+            height: 26px;
+            font-size: 12px;
+          }
+          .sfs-cta-btn {
+            width: 100%;
+            text-align: center;
+            padding: 11px 16px;
+            font-size: 13.5px;
           }
         }
       `}</style>
@@ -241,7 +404,8 @@ const StartFromScratch = () => {
           <div className="sfs-content animate-fade-up">
             <span className="sfs-eyebrow">YOUR DESIGN. YOUR WAY.</span>
             <h2 className="sfs-heading">
-              Start From Scratch or<br />Bring Your Own Artwork.
+              Start From <span>Scratch</span> or<br />
+              Bring Your Own <span>Artwork.</span>
             </h2>
             <p className="sfs-desc">
               Whether you have an existing design or a fresh idea, getting started is simple. Use our free online editor, upload your artwork or turn an existing printed piece into a new design.
